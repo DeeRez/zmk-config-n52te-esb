@@ -15,7 +15,7 @@ manifest:
       import: app/west.yml
     - name: nanopb
       remote: zephyrproject-rtos
-      revision: zephyr
+      revision: dc4618a883d827e2ec0c510a2cb750135f5156dd
       path: modules/lib/nanopb
     - name: zmk-feature-split-esb
       remote: badjeff
