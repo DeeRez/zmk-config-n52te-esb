@@ -1,5 +1,9 @@
 include:
   - board: nice_nano//zmk
-    shield: n52te_custom
+    shield: n52te_peripheral
+  - board: nice_nano//zmk
+    shield: n52te_dongle
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
+  - board: nice_nano//zmk
+    shield: settings_reset

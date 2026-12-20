@@ -1,0 +1,5 @@
+config SHIELD_N52TE_PERIPHERAL
+    def_bool $(shields_list_contains,n52te_peripheral)
+
+config SHIELD_N52TE_DONGLE
+    def_bool $(shields_list_contains,n52te_dongle)
