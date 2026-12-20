@@ -1,11 +1,11 @@
 manifest:
   remotes:
     - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
+      url-base: https://github.com
     - name: badjeff
-      url-base: https://github.com/badjeff
+      url-base: https://github.com
     - name: nrfconnect
-      url-base: https://github.com/nrfconnect
+      url-base: https://github.com
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -23,15 +23,5 @@ manifest:
       revision: v3.1-branch
       repo-path: sdk-nrfxlib
       path: nrfxlib
-    - name: oberon-psa-crypto
-      remote: nrfconnect
-      revision: ncs-v3.1.1
-      repo-path: sdk-oberon-psa-crypto
-      path: modules/crypto/oberon-psa-crypto
-    - name: mbedtls
-      remote: nrfconnect
-      revision: ncs-v3.1.1
-      repo-path: sdk-mbedtls
-      path: modules/crypto/mbedtls
   self:
     path: config
