@@ -16,3 +16,8 @@
 &default_layout {
     kscan = <&mock_kscan>;
 };
+
+&bt_hci_controller {
+    compatible = "nordic,bt-hci-sdc";
+    status = "okay";
+};
