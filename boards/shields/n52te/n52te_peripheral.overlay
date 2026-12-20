@@ -1,0 +1,70 @@
+#include "n52te.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    /* Composite Kscan: Merges 14-key matrix + 6 direct switches */
+    kscan0: kscan_composite {
+        compatible = "zmk,kscan-composite";
+        rows = <5>;
+        columns = <5>;
+
+        matrix {
+            kscan = <&kscan_matrix>;
+        };
+
+        direct {
+            kscan = <&kscan_direct>;
+            row-offset = <3>;
+        };
+    };
+
+    /* PCB 1: Existing 14-Key Matrix (row2col, left-side pins 006-011) */
+    kscan_matrix: kscan_matrix {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "row2col";
+        wakeup-source;
+
+        row-gpios
+            = <&gpio0 6  GPIO_ACTIVE_HIGH> /* ROW1 -> 006 (P0.06) */
+            , <&gpio0 8  GPIO_ACTIVE_HIGH> /* ROW2 -> 008 (P0.08) */
+            , <&gpio0 17 GPIO_ACTIVE_HIGH> /* ROW3 -> 017 (P0.17) */
+            ;
+
+        col-gpios
+            = <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* COL1 -> 020 (P0.20) */
+            , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* COL2 -> 022 (P0.22) */
+            , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* COL3 -> 024 (P0.24) */
+            , <&gpio1 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* COL4 -> 100 (P1.00) */
+            , <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* COL5 -> 011 (P0.11) */
+            ;
+    };
+
+    /* PCB 2 (5 Thumb Buttons) + PCB 3 (Separate Space Button) - right-side pins */
+    kscan_direct: kscan_direct {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+
+        input-gpios
+            = <&gpio0 2  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* BTN1: D-Pad UP    -> 002 (P0.02) */
+            , <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* BTN2: D-Pad LEFT  -> 115 (P1.15) */
+            , <&gpio1 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* BTN3: D-Pad DOWN  -> 113 (P1.13) */
+            , <&gpio1 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* BTN4: D-Pad RIGHT -> 111 (P1.11) */
+            , <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* BTN5: Extra Thumb -> 010 (P0.10) */
+            , <&gpio0 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)> /* PCB 3 Space Btn   -> 009 (P0.09) */
+            ;
+    };
+};
+
+&default_layout {
+    kscan = <&kscan0>;
+};
+
+/* PCB 3: Scroll Wheel Rotary Encoder (right-side pins 031 & 029) */
+&encoder_1 {
+    a-gpios = <&gpio0 31 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* Scroll A -> 031 (P0.31) */
+    b-gpios = <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* Scroll B -> 029 (P0.29) */
+    status = "okay";
+};
