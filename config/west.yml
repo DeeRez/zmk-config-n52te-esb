@@ -10,7 +10,14 @@ manifest:
     - name: zmk
       remote: zmkfirmware
       revision: main
-      import: app/west.yml
+      import:
+        file: app/west.yml
+        name-allowlist:
+          - cmsis
+          - hal_nordic
+          - lvgl
+          - tinycrypt
+          - zephyr
     - name: zmk-feature-split-esb
       remote: badjeff
       revision: main
@@ -23,5 +30,15 @@ manifest:
       revision: v3.1-branch
       repo-path: sdk-nrfxlib
       path: nrfxlib
+    - name: oberon-psa-crypto
+      remote: nrfconnect
+      revision: ncs-v3.1.1
+      repo-path: sdk-oberon-psa-crypto
+      path: nrfxlib/crypto/nrf_oberon
+    - name: mbedtls
+      remote: nrfconnect
+      revision: ncs-v3.1.1
+      repo-path: sdk-mbedtls
+      path: modules/crypto/mbedtls
   self:
     path: config
