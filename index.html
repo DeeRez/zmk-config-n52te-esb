@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Belkin n52te Custom Wireless BLE Keypad— Hardware & ZMK Docs</title>
+<style>
+  :root {
+    --bg: #020617;
+    --surface: #0f172a;
+    --border: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: #1e293b;
+    --code-bg: #1e293b;
+    --term-bg: #020617;
+  }
+  @page { size: auto; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .page {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; margin-bottom: 0; }
+  @media print {
+    body { background: var(--surface); padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100%; }
+    .page { border: none; box-shadow: none; padding: 12px 16px; margin: 0; border-radius: 0; }
+  }
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #334155;
+  }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px 0; color: #ffffff; }
+  .repo-bar { font-size: 16px; color: var(--muted); }
+  h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+  }
+  h2 span.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  h3 { font-size: 19px; font-weight: 700; margin: 16px 0 8px 0; color: #e2e8f0; }
+  pre {
+    font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.28;
+    background: var(--term-bg);
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0 16px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    font-size: 17px;
+    color: #e2e8f0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 17px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td { border: 1px solid #334155; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; font-weight: 700; color: #ffffff; }
+  tr:nth-child(even) td { background: #131c31; }
+  ul { margin: 6px 0 12px 24px; padding: 0; }
+  li { margin-bottom: 8px; }
+  code {
+    font-family: "JetBrains Mono", "Courier New", monospace;
+    background: var(--code-bg);
+    color: #38bdf8;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 16px;
+    border: 1px solid #334155;
+  }
+  .note { font-size: 16px; color: var(--muted); margin: 4px 0 8px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div class="hero">
+    <div class="badge-row">
+      <span class="badge">SuperMini nRF52840</span>
+      <span class="badge">ZMK Firmware (Zephyr 4.1)</span>
+      <span class="badge">BLE + USB-C</span>
+      <span class="badge">ZMK Studio Ready</span>
+    </div>
+    <h1>Belkin n52te Custom Wireless BLE Keypad — Build &amp; Firmware Docs</h1>
+    <div class="repo-bar">Repository: <a href="https://github.com/DeeRez/zmk-config-n52te" target="_blank"><code>https://github.com/DeeRez/zmk-config-n52te</code></a> &nbsp;•&nbsp; Battery: 3.7V 500mAh LiPo</div>
+  </div>
+
+  <h2><span class="num">1</span> Hardware Wiring Map &amp; Power Setup</h2>
+  <pre>                    ┌───────[ USB-C ]───────┐
+  Battery (-) ──────┤ B-                 B+ ├───[ Switch COM ] (Switch ON ── Battery +)
+                    │                       │
+  PCB 1: Pin 1 (R1) ┤ 006               RAW ├── (Empty)
+  PCB 1: Pin 2 (R2) ┤ 008               GND ├───┬─► PCB 3: All GND (Encoder C + Space)
+         (Empty) ───┤ GND               RST ├── │   (Empty)
+         (Empty) ───┤ GND               VCC ├── │   (Empty)
+  PCB 1: Pin 3 (R3) ┤ 017               031 ├───┼─► PCB 3: Scroll A
+  PCB 1: Pin 4 (C1) ┤ 020               029 ├───┼─► PCB 3: Scroll B
+  PCB 1: Pin 5 (C2) ┤ 022               002 ├───┼─► PCB 2: D-Pad UP
+  PCB 1: Pin 6 (C3) ┤ 024               115 ├───┼─► PCB 2: D-Pad LEFT
+  PCB 1: Pin 7 (C4) ┤ 100               113 ├───┼─► PCB 2: D-Pad DOWN
+  PCB 1: Pin 8 (C5) ┤ 011               111 ├───┼─► PCB 2: D-Pad RIGHT
+         (Empty) ───┤ 104               010 ├───┼─► PCB 2: BTN5 (Layer Shift)
+         (Empty) ───┤ 106               009 ├───┼─► PCB 3: Separate Space Button
+                    └───────────────────────┘   │
+                                                └─► PCB 2: All GND (5 Thumb Buttons)</pre>
+
+  <h3>Power &amp; LiPo Battery (2 Wires + SPDT Slide Switch)</h3>
+  <ul>
+    <li><strong><code>B-</code> (Top-Left Pad):</strong> Solder directly to <strong>LiPo Battery <code>-</code> (Black)</strong>.</li>
+    <li><strong><code>B+</code> (Top-Right Pad):</strong> Solder to <strong>SPDT Switch middle pin (<code>COM</code>)</strong>; connect outer <strong><code>ON</code></strong> pin to <strong>LiPo Battery <code>+</code> (Red)</strong> (leave <code>OFF</code> pin empty).</li>
+  </ul>
+  <div class="callout">
+    <strong>Battery Safety:</strong> Leave the backside <code>BOOST</code> jumper open for &le; 500mAh batteries (charges at 100mA). Flip the power switch <strong>OFF</strong> during storage if using an unprotected LiPo cell.
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <h2><span class="num">2</span> Hardware Pinout Tables</h2>
+
+  <h3>A. Left Edge — PCB 1: 14-Key Matrix (Straight 1-to-1, <code>row2col</code>)</h3>
+  <div class="note">Keeps existing <code>1N4148</code> diodes. Leave PCB 1 Pins 9 &amp; 10 (unused LEDs) and bottom pads <code>104</code>/<code>106</code> empty.</div>
+  <table>
+    <tr><th>SuperMini Pad</th><th>ZMK GPIO</th><th>PCB 1 (<code>U$1</code>)</th><th>Matrix Signal</th></tr>
+    <tr><td><strong><code>006</code></strong></td><td><code>P0.06</code></td><td>Pin 1</td><td><code>ROW1</code></td></tr>
+    <tr><td><strong><code>008</code></strong></td><td><code>P0.08</code></td><td>Pin 2</td><td><code>ROW2</code></td></tr>
+    <tr><td><strong><code>017</code></strong></td><td><code>P0.17</code></td><td>Pin 3</td><td><code>ROW3</code></td></tr>
+    <tr><td><strong><code>020</code></strong></td><td><code>P0.20</code></td><td>Pin 4</td><td><code>COL1</code></td></tr>
+    <tr><td><strong><code>022</code></strong></td><td><code>P0.22</code></td><td>Pin 5</td><td><code>COL2</code></td></tr>
+    <tr><td><strong><code>024</code></strong></td><td><code>P0.24</code></td><td>Pin 6</td><td><code>COL3</code></td></tr>
+    <tr><td><strong><code>100</code></strong></td><td><code>P1.00</code></td><td>Pin 7</td><td><code>COL4</code></td></tr>
+    <tr><td><strong><code>011</code></strong></td><td><code>P0.11</code></td><td>Pin 8</td><td><code>COL5</code></td></tr>
+  </table>
+
+  <h3>B. Right Edge — PCB 2: 5-Button Thumb Cluster (Zero Diodes)</h3>
+  <div class="note">Each switch connects directly between its signal pad below and the shared right-side <strong><code>GND</code></strong> wire (2nd pad down).</div>
+  <table>
+    <tr><th>SuperMini Pad</th><th>ZMK GPIO</th><th>Thumb Switch</th><th>Pin Detail</th></tr>
+    <tr><td><strong><code>GND</code></strong></td><td><code>GND</code></td><td><strong>Common Ground</strong></td><td>Ties to Pin 2 of all 5 PCB 2 switches</td></tr>
+    <tr><td><strong><code>002</code></strong></td><td><code>P0.02</code></td><td><strong>D-Pad UP</strong></td><td>Switch Pin 1</td></tr>
+    <tr><td><strong><code>115</code></strong></td><td><code>P1.15</code></td><td><strong>D-Pad LEFT</strong></td><td>Switch Pin 1</td></tr>
+    <tr><td><strong><code>113</code></strong></td><td><code>P1.13</code></td><td><strong>D-Pad DOWN</strong></td><td>Switch Pin 1</td></tr>
+    <tr><td><strong><code>111</code></strong></td><td><code>P1.11</code></td><td><strong>D-Pad RIGHT</strong></td><td>Switch Pin 1</td></tr>
+    <tr><td><strong><code>010</code></strong></td><td><code>P0.10</code></td><td><strong>Extra Thumb (<code>BTN5</code>)</strong></td><td>Switch Pin 1 (Hold for Function Layer)</td></tr>
+  </table>
+
+  <h3>C. Right Edge — PCB 3: Scroll Wheel &amp; Separate Space Button (Zero Diodes)</h3>
+  <div class="note">Shares the same right-side <strong><code>GND</code></strong> pad with PCB 2 for both the encoder common pin and the Space button return.</div>
+  <table>
+    <tr><th>SuperMini Pad</th><th>ZMK GPIO</th><th>Component</th><th>Pin Detail</th></tr>
+    <tr><td><strong><code>GND</code></strong></td><td><code>GND</code></td><td><strong>Common Ground</strong></td><td>EC11 middle pin <code>C</code> &amp; Space switch Pin 2</td></tr>
+    <tr><td><strong><code>031</code></strong></td><td><code>P0.31</code></td><td><strong>EC11 Scroll Wheel</strong></td><td>Outer pin <code>A</code></td></tr>
+    <tr><td><strong><code>029</code></strong></td><td><code>P0.29</code></td><td><strong>EC11 Scroll Wheel</strong></td><td>Outer pin <code>B</code></td></tr>
+    <tr><td><strong><code>009</code></strong></td><td><code>P0.09</code></td><td><strong>Separate Space Button</strong></td><td>Switch Pin 1 (<code>Space</code> / <code>&amp;studio_unlock</code>)</td></tr>
+  </table>
+</div>
+<!-- ==================== PAGE 3 ==================== --><div class="page">
+  <h2><span class="num">3</span> Keymap &amp; ZMK System Functions</h2>
+
+  <h3>Layer 1 (Primary): <code>default_layer</code> ("Gaming")</h3>
+  <table>
+    <tr><th>Section</th><th>Key &amp; Control Bindings</th></tr>
+    <tr>
+      <td><strong>PCB 1 Matrix</strong><br>(14 Keys)</td>
+      <td><strong>Row 1:</strong> <code>Tab</code>, <code>Q</code>, <code>W</code>, <code>E</code>, <code>R</code><br><strong>Row 2:</strong> <code>LShift</code>, <code>A</code>, <code>S</code>, <code>D</code>, <code>F</code><br><strong>Row 3:</strong> <code>LCtrl</code>, <code>Z</code>, <code>X</code>, <code>C</code></td>
+    </tr>
+    <tr>
+      <td><strong>PCB 2 Thumb</strong></td>
+      <td><strong>D-Pad:</strong> <code>Up</code>, <code>Left</code>, <code>Down</code>, <code>Right</code> arrows<br><strong><code>BTN5</code> (<code>010</code>):</strong> <code>&amp;mo 1</code> (Hold for Function Layer)</td>
+    </tr>
+    <tr>
+      <td><strong>PCB 3 Scroll &amp; Btn</strong></td>
+      <td><strong>Separate Button (<code>009</code>):</strong> <code>Space</code><br><strong>Scroll Wheel:</strong> Mouse Scroll Down / Up (<code>&amp;msc SCRL_DOWN</code> / <code>&amp;msc SCRL_UP</code>)</td>
+    </tr>
+  </table>
+
+  <h3>Layer 2 (Hold <code>BTN5</code>): <code>fn_layer</code> ("Function" — ZMK System Controls)</h3>
+  <table>
+    <tr><th>Section</th><th>Key &amp; ZMK Function Bindings</th></tr>
+    <tr>
+      <td><strong>PCB 1 Matrix</strong><br>(14 Keys)</td>
+      <td><strong>Row 1:</strong> <code>Esc</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code><br><strong>Row 2:</strong> <code>&amp;trans</code> (keeps <code>LShift</code>), <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code><br><strong>Row 3:</strong> <code>LAlt</code>, <code>G</code>, <code>V</code>, <code>B</code></td>
+    </tr>
+    <tr>
+      <td><strong>PCB 2 D-Pad</strong><br>(Bluetooth Control)</td>
+      <td><strong>D-Pad UP (<code>002</code>):</strong> <code>&amp;bt BT_PRV</code> (Previous Bluetooth Profile)<br><strong>D-Pad LEFT (<code>115</code>):</strong> <code>&amp;bt BT_CLR</code> (Clear Active Bluetooth Bond)<br><strong>D-Pad DOWN (<code>113</code>):</strong> <code>&amp;bt BT_NXT</code> (Next Bluetooth Profile)<br><strong>D-Pad RIGHT (<code>111</code>):</strong> <code>Enter</code></td>
+    </tr>
+    <tr>
+      <td><strong>PCB 3 Scroll &amp; Btn</strong></td>
+      <td><strong>Separate Button (<code>009</code>):</strong> <code>&amp;studio_unlock</code> (Unlocks ZMK Studio)<br><strong>Scroll Wheel:</strong> System Volume Up / Down (<code>C_VOL_UP</code> / <code>C_VOL_DN</code>)</td>
+    </tr>
+  </table>
+  <div class="callout">
+    <strong>Layers 3 &amp; 4 (<code>extra_1</code>, <code>extra_2</code>):</strong> Set to <code>status = "reserved"</code> so you can add custom game profiles live inside ZMK Studio without reflashing.
+  </div>
+</div>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page">
+  <h2><span class="num">4</span> Firmware Build, Flashing &amp; Troubleshooting</h2>
+
+  <h3>GitHub Build Settings &amp; Flashing Steps</h3>
+  <ul>
+    <li><strong>Build Config:</strong> Compiles for <code>nice_nano//zmk</code> with ZMK Studio enabled, BLE name <code>"n52te Custom"</code>, 15-minute idle sleep (<code>900000</code> ms), <code>CONFIG_BT_CTLR_PHY_2M=n</code> (Windows/dongle BLE fix), and <code>+8dBm</code> TX power boost.</li>
+    <li><strong>How to Flash:</strong> Open <strong>Actions</strong> on GitHub &rarr; click the top green run &rarr; download <strong><code>firmware.zip</code></strong> under <strong>Artifacts</strong> &rarr; extract the <code>.uf2</code> file &rarr; double-tap <code>RST</code> to <code>GND</code> within 0.5s to open <code>NICENANO</code>, and drag-and-drop the <code>.uf2</code> file onto it.</li>
+  </ul>
+
+  <h3>Daily Operation &amp; Quick Fixes</h3>
+  <ul>
+    <li><strong>Battery &amp; LEDs:</strong> All LEDs stay <strong>off</strong> when running on battery to save power. The red LED near USB-C lights only while charging and turns off at 4.2V full charge.</li>
+    <li><strong>Bluetooth Pairing:</strong> Turn battery switch <strong>ON</strong> (USB unplugged), open <strong>Windows Settings &gt; Bluetooth &amp; devices &gt; Add device</strong>, and select <strong><code>n52te Custom</code></strong> (shows live battery % next to the name).</li>
+    <li><strong>Live Remapping (ZMK Studio):</strong> Plug in via USB-C, open <code>zmk.studio</code> in Chrome or Edge, select <strong>n52te Custom</strong>, hold <strong><code>BTN5</code> + <code>Space</code></strong> (<code>&amp;studio_unlock</code>) to unlock, edit keys/modifiers, and click <strong>Save</strong>.</li>
+    <li><strong>If Bluetooth Won't Reconnect After USB/Studio Use:</strong> Unplug USB-C and cycle the battery switch <strong>OFF/ON</strong> to switch output back from USB to BLE. If still stuck, remove <code>n52te Custom</code> in Windows, press <strong><code>BTN5</code> + <code>D-Pad Left</code></strong> (<code>&amp;bt BT_CLR</code>) on the keypad, and re-pair.</li>
+    <li><strong>If Scroll Wheel Moves Backwards:</strong> Swap the <strong><code>031</code></strong> and <strong><code>029</code></strong> wires (or swap Scroll Up/Down inside ZMK Studio).</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

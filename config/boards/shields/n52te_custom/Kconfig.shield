@@ -1,0 +1,2 @@
+config SHIELD_N52TE_CUSTOM
+    def_bool $(shields_list_contains,n52te_custom)
