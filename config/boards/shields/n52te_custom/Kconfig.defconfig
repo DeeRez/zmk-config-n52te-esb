@@ -1,6 +1,0 @@
-if SHIELD_N52TE_CUSTOM
-
-config ZMK_KEYBOARD_NAME
-    default "n52te Custom"
-
-endif
