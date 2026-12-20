@@ -6,18 +6,17 @@ manifest:
       url-base: https://github.com/badjeff
     - name: nrfconnect
       url-base: https://github.com/nrfconnect
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
-      import:
-        file: app/west.yml
-        name-allowlist:
-          - cmsis
-          - hal_nordic
-          - lvgl
-          - tinycrypt
-          - zephyr
+      import: app/west.yml
+    - name: nanopb
+      remote: zephyrproject-rtos
+      revision: v0.4.9.1
+      path: modules/lib/nanopb
     - name: zmk-feature-split-esb
       remote: badjeff
       revision: main
@@ -34,7 +33,7 @@ manifest:
       remote: nrfconnect
       revision: ncs-v3.1.1
       repo-path: sdk-oberon-psa-crypto
-      path: nrfxlib/crypto/nrf_oberon
+      path: modules/crypto/oberon-psa-crypto
     - name: mbedtls
       remote: nrfconnect
       revision: ncs-v3.1.1
