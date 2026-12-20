@@ -6,16 +6,16 @@ manifest:
       url-base: https://github.com/badjeff
     - name: nrfconnect
       url-base: https://github.com/nrfconnect
-    - name: zephyrproject-rtos
-      url-base: https://github.com/zephyrproject-rtos
+    - name: PetteriAimonen
+      url-base: https://github.com/PetteriAimonen
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
     - name: nanopb
-      remote: zephyrproject-rtos
-      revision: dc4618a883d827e2ec0c510a2cb750135f5156dd
+      remote: PetteriAimonen
+      revision: 0.4.9.1
       path: modules/lib/nanopb
     - name: zmk-feature-split-esb
       remote: badjeff
